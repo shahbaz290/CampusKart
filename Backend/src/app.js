@@ -3,6 +3,7 @@ import userRouter from "./routes/user.routes.js";
 import listingRouter from "./routes/listing.routes.js";
 import { errorHandler } from "./middlewares/error.middlewares.js";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
 
@@ -17,6 +18,8 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
+app.use(cookieParser());
 
 app.get("/", (req, res) => {
     res.send("CampusKart backend running successfully!");

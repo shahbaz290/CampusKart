@@ -7,8 +7,6 @@ import { uploadOnCloudinary } from "../utils/cloudinary.js";
 
 const createListing = asyncHandler(async (req, res) => {
     const { title, description, price, type, category, condition } = req.body
-
-    // Check required fields
     if (
         !title?.trim() ||
         !description?.trim() ||
@@ -19,22 +17,15 @@ const createListing = asyncHandler(async (req, res) => {
     ) {
         throw new ApiError(400, "All listing fields are required");
     }
-
-    // Validate listing type
     if (!["sell", "donate"].includes(type)) {
         throw new ApiError(400, "Invalid listing type");
     }
-
-    // Validate condition
     if (!["new", "good", "fair", "poor"].includes(condition)) {
         throw new ApiError(400, "Invalid listing condition");
     }
-
-    // Validate price
     if (Number.isNaN(Number(price)) || Number(price) < 0) {
         throw new ApiError(400, "Price must be a valid non-negative number");
     }
-
 
     const imageUrls = [];
 

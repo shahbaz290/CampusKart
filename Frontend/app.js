@@ -7,8 +7,6 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const sortSelect = document.querySelector("#sort");
 const pagination = document.querySelector("#pagination");
 
-
-// Current filter values
 let currentSearch = "";
 let currentCategory = "";
 let currentSort = "newest";
@@ -19,22 +17,16 @@ let totalPages = 1;
 
 let searchTimeout;
 
-
-// Browse Listings button
 browseBtn.addEventListener("click", () => {
     items.scrollIntoView({
         behavior: "smooth"
     });
 });
 
-
-// Sell or Donate button
 sellBtn.addEventListener("click", () => {
     window.location.href = "sell.html";
 });
 
-
-// Fetch listings from backend
 async function fetchListings() {
     try {
         items.innerHTML = "<p>Loading listings...</p>";
@@ -81,8 +73,6 @@ async function fetchListings() {
     }
 }
 
-
-// Display listings dynamically
 function displayListings(listings) {
     items.innerHTML = "";
 
@@ -121,14 +111,11 @@ function displayListings(listings) {
     });
 }
 
-
-// Display pagination controls
 function displayPagination() {
     pagination.innerHTML = "";
 
     if (totalPages <= 1) return;
 
-    // Previous button
     const prevButton = document.createElement("button");
     prevButton.textContent = "Previous";
     prevButton.disabled = currentPage === 1;
@@ -147,13 +134,11 @@ function displayPagination() {
 
     pagination.appendChild(prevButton);
 
-    // Page information
     const pageInfo = document.createElement("span");
     pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
 
     pagination.appendChild(pageInfo);
 
-    // Next button
     const nextButton = document.createElement("button");
     nextButton.textContent = "Next";
     nextButton.disabled = currentPage === totalPages;
@@ -173,8 +158,6 @@ function displayPagination() {
     pagination.appendChild(nextButton);
 }
 
-
-// Handle View Details button clicks
 items.addEventListener("click", (event) => {
     const button = event.target.closest(".view-details");
 
@@ -184,8 +167,6 @@ items.addEventListener("click", (event) => {
     window.location.href = `product.html?id=${id}`;
 });
 
-
-// Search while typing
 searchInput.addEventListener("input", () => {
     clearTimeout(searchTimeout);
 
@@ -196,8 +177,6 @@ searchInput.addEventListener("input", () => {
     }, 400);
 });
 
-
-// Search when Enter is pressed
 searchInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -216,8 +195,6 @@ searchInput.addEventListener("keydown", (event) => {
     }
 });
 
-
-// Category filtering
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
 
@@ -239,8 +216,6 @@ filterButtons.forEach((button) => {
     });
 });
 
-
-// Sorting
 sortSelect.addEventListener("change", () => {
     currentSort = sortSelect.value;
     currentPage = 1;
@@ -248,6 +223,4 @@ sortSelect.addEventListener("change", () => {
     fetchListings();
 });
 
-
-// Load listings when homepage opens
 fetchListings();

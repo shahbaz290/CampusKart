@@ -5,11 +5,9 @@ loginForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    // Get input values
     const email = document.querySelector("#email").value.trim();
     const password = document.querySelector("#pass").value;
 
-    // Prepare login data
     const userData = {
         email,
         password
@@ -33,18 +31,14 @@ loginForm.addEventListener("submit", async (event) => {
             throw new Error(result.message || "Login failed");
         }
 
-        // Extract access token and user details
         const { accessToken, user } = result.data;
 
-        // Store token for the current browser session
         sessionStorage.setItem("accessToken", accessToken);
 
-        // Store basic user information
         sessionStorage.setItem("user", JSON.stringify(user));
 
         alert(`Welcome back, ${user.name}!`);
 
-        // Redirect to homepage
         window.location.href = "index.html";
 
     } catch (error) {

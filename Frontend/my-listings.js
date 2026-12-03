@@ -3,13 +3,11 @@ const myListings = document.querySelector("#my-listings");
 
 const accessToken = sessionStorage.getItem("accessToken");
 
-// Check login
 if (!accessToken) {
     alert("Please login to view your listings.");
     window.location.href = "login.html";
 }
 
-// Fetch user's listings
 async function fetchMyListings() {
     try {
         const response = await fetch(
@@ -37,7 +35,6 @@ async function fetchMyListings() {
     }
 }
 
-// Display listings
 function displayListings(listings) {
     myListings.innerHTML = "";
 
@@ -127,7 +124,6 @@ function displayListings(listings) {
     });
 }
 
-// Handle status update and delete
 myListings.addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-action]");
 
@@ -213,5 +209,4 @@ myListings.addEventListener("click", async (event) => {
     }
 });
 
-// Initial fetch
 fetchMyListings();

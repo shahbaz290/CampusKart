@@ -4,7 +4,6 @@ const navLinks = document.querySelector("#nav-links");
 
 if (menuToggle && navLinks) {
 
-    // Toggle mobile navigation
     menuToggle.addEventListener("click", () => {
         const isOpen = navLinks.classList.toggle("active");
 
@@ -16,7 +15,6 @@ if (menuToggle && navLinks) {
         );
     });
 
-    // Close menu after clicking a link
     navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
             navLinks.classList.remove("active");
@@ -25,7 +23,6 @@ if (menuToggle && navLinks) {
         });
     });
 
-    // Close menu when clicking outside
     document.addEventListener("click", (event) => {
         if (
             !menuToggle.contains(event.target) &&

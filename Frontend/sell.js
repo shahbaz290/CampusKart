@@ -5,7 +5,6 @@ const typeInput = document.querySelector("#type");
 const priceInput = document.querySelector("#price");
 const imageInput = document.querySelector("#img");
 
-// Check whether the user is logged in
 const accessToken = sessionStorage.getItem("accessToken");
 
 if (!accessToken) {
@@ -13,7 +12,6 @@ if (!accessToken) {
     window.location.href = "login.html";
 }
 
-// Donations are free, so price is automatically set to 0
 typeInput.addEventListener("change", () => {
     if (typeInput.value === "donate") {
         priceInput.value = 0;
@@ -38,7 +36,6 @@ sellForm.addEventListener("submit", async (event) => {
 
     const images = imageInput.files;
 
-    // Basic validation
     if (type === "sell" && (!priceInput.value || price < 0)) {
         alert("Please enter a valid price.");
         return;
@@ -61,7 +58,6 @@ sellForm.addEventListener("submit", async (event) => {
         }
     }
 
-    // Create FormData
     const formData = new FormData();
 
     formData.append("title", title);
@@ -71,7 +67,6 @@ sellForm.addEventListener("submit", async (event) => {
     formData.append("condition", condition);
     formData.append("description", description);
 
-    // Append all selected images
     for (const image of images) {
         formData.append("images", image);
     }

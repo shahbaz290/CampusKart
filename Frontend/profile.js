@@ -12,14 +12,11 @@ const editWhatsapp = document.querySelector("#edit-whatsapp");
 let currentUser;
 
 
-// Check login
 if (!accessToken) {
     alert("Please login to view your profile.");
     window.location.href = "login.html";
 }
 
-
-// Display profile information
 function displayProfile(user) {
     document.querySelector("#profile-name").textContent = user.name;
     document.querySelector("#profile-username").textContent =
@@ -37,8 +34,6 @@ function displayProfile(user) {
             : "Not added";
 }
 
-
-// Fetch profile from backend
 async function fetchProfile() {
     try {
         const response = await fetch(
@@ -72,7 +67,6 @@ async function fetchProfile() {
 }
 
 
-// Open edit form
 editButton.addEventListener("click", () => {
     if (!currentUser) return;
 
@@ -90,14 +84,11 @@ editButton.addEventListener("click", () => {
 });
 
 
-// Cancel editing
 cancelButton.addEventListener("click", () => {
     editForm.reset();
     editForm.hidden = true;
 });
 
-
-// Save profile changes
 editForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -151,5 +142,4 @@ editForm.addEventListener("submit", async (event) => {
 });
 
 
-// Initial profile fetch
 fetchProfile();
