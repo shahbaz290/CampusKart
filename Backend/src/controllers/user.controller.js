@@ -53,11 +53,17 @@ const generateAccessAndRefreshTokens = async (userId) => {
 };
 
 const loginUser = asyncHandler(async (req, res) => {
-    const { email, password } = req.body;
-    if (!email?.trim() || !password?.trim()) {
-        return res.status(400).json({ message: "Email and password are required" });
+    const { emailOrUsername, password } = req.body;
+    if (!emailOrUsername?.trim() || !password?.trim()) {
+        return res.status(400).json({message: "Email/username and password are required" });
     }
-    const user = await User.findOne({ email });
+    const EorU = emailOrUsername.trim();
+    const user = await User.findOne({
+        $or: [
+            { email: EorU.toLowerCase() },
+            { username: EorU }
+        ]
+    });
     if (!user) return res.status(400).json({ message: "User does not exist" })
 
     const isPasswordValid = await user.isPasswordCorrect(password)

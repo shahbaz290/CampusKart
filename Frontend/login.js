@@ -1,15 +1,14 @@
-
 const loginForm = document.querySelector("#login-form");
 
 loginForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    const email = document.querySelector("#email").value.trim();
+    const emailOrUsername = document.querySelector("#email").value.trim();
     const password = document.querySelector("#pass").value;
 
     const userData = {
-        email,
+        emailOrUsername,
         password
     };
 
