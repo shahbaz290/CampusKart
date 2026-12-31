@@ -82,20 +82,27 @@ cd Backend
 npm install
 ```
 
-Create a `.env` file inside the `Backend/` directory and add the environment variables used by the backend:
+Create a `.env` file inside the `Backend/` directory:
 
 ```env
-PORT=5000
+PORT=8000
 MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+
+FRONTEND_URL=http://localhost:3000
+
 ACCESS_TOKEN_SECRET=your_access_token_secret
+ACCESS_TOKEN_EXPIRY=15m
 REFRESH_TOKEN_SECRET=your_refresh_token_secret
+REFRESH_TOKEN_EXPIRY=7d
+
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
-Use the exact variable names expected by the configuration files in `Backend/src`. Keep your actual credentials private and never commit your `.env` file.
+The token expiry values above are examples; choose values appropriate for your deployment. For production, set `FRONTEND_URL` to your deployed frontend origin.
+
+Keep your actual credentials private and never commit your `.env` file.
 
 ### 3. Start the backend
 
@@ -111,13 +118,13 @@ For production:
 npm start
 ```
 
-The backend runs on the port configured in your environment.
+The backend uses port `8000` by default unless `PORT` is set to another value.
 
 ### 4. Run the frontend
 
 Open `Frontend/index.html` using a local development server (recommended) or configure your preferred static hosting server.
 
-Make sure the frontend API base URL in `Frontend/config.js` points to the backend instance you are running.
+The frontend API base URL is configured in `Frontend/config.js`. The current configuration uses `http://localhost:8000` locally and the deployed Render backend URL otherwise. Update it when using a different backend instance.
 
 ## Deployment
 
@@ -141,7 +148,7 @@ Potential areas for further development include:
 ## Author
 
 **Mohammad Shahbaz**  
-[B.Tech, Computer Science & Engineering]
+B.Tech, Computer Science & Engineering
 
 - GitHub: [@shahbaz290](https://github.com/shahbaz290)
 - LinkedIn: [Mohammad Shahbaz](https://linkedin.com/in/mohammad-shahbaz-8a2990318)
